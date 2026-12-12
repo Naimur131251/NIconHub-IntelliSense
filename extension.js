@@ -2,6 +2,8 @@
 
 const vscode = require('vscode');
 const https = require('https');
+const fs = require('fs');
+const path = require('path');
 const {
   POPULAR_ICONS,
   normalizeIcon,
@@ -28,6 +30,7 @@ function config() {
     defaultColor: cfg.get('defaultColor') || '',
     defaultClassName: cfg.get('defaultClassName') || '',
     maxResults: Math.max(10, Math.min(50, Number(cfg.get('maxResults')) || 30)),
+    autoInstall: cfg.get('autoInstall') || 'ask',
   };
 }
 
@@ -256,6 +259,80 @@ class IconCompletionProvider {
   }
 }
 
+
+// --- Auto-install the niconhub package on first icon insert -------------
+const installInFlight = new Set();
+
+function findProjectRoot(document) {
+  if (!document || document.uri.scheme !== 'file') return null;
+  const folder = vscode.workspace.getWorkspaceFolder(document.uri);
+  const stopAt = folder ? folder.uri.fsPath : null;
+  let dir = path.dirname(document.uri.fsPath);
+  while (true) {
+    if (fs.existsSync(path.join(dir, 'package.json'))) return dir;
+    if (dir === stopAt) return null;
+    const parent = path.dirname(dir);
+    if (parent === dir) return null;
+    if (stopAt && !dir.startsWith(stopAt)) return null;
+    dir = parent;
+  }
+}
+
+function hasNiconhub(root) {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+    return Boolean(
+      (pkg.dependencies && pkg.dependencies.niconhub) ||
+        (pkg.devDependencies && pkg.devDependencies.niconhub)
+    );
+  } catch {
+    return false;
+  }
+}
+
+function installCommand(root) {
+  if (fs.existsSync(path.join(root, 'pnpm-lock.yaml'))) return 'pnpm add niconhub';
+  if (fs.existsSync(path.join(root, 'yarn.lock'))) return 'yarn add niconhub';
+  if (fs.existsSync(path.join(root, 'bun.lockb')) || fs.existsSync(path.join(root, 'bun.lock')))
+    return 'bun add niconhub';
+  return 'npm install niconhub';
+}
+
+function runInstall(root) {
+  if (installInFlight.has(root)) return;
+  installInFlight.add(root);
+  const terminal = vscode.window.createTerminal({ name: 'NIconHub', cwd: root });
+  terminal.show(true);
+  terminal.sendText(installCommand(root));
+  // Allow a retry later if the install failed or was cancelled.
+  setTimeout(() => installInFlight.delete(root), 60_000);
+}
+
+async function ensurePackageInstalled(context, document) {
+  try {
+    const mode = config().autoInstall;
+    if (mode === 'never') return;
+    const root = findProjectRoot(document);
+    if (!root || hasNiconhub(root) || installInFlight.has(root)) return;
+    if (mode === 'always') {
+      runInstall(root);
+      return;
+    }
+    const dismissedKey = `niconhub.installDismissed:${root}`;
+    if (context.workspaceState.get(dismissedKey)) return;
+    const choice = await vscode.window.showInformationMessage(
+      'The niconhub package is not installed in this project. Install it now?',
+      'Install',
+      "Don't ask again"
+    );
+    if (choice === 'Install') runInstall(root);
+    else if (choice === "Don't ask again")
+      await context.workspaceState.update(dismissedKey, true);
+  } catch {
+    // Never let the install check break icon insertion.
+  }
+}
+
 async function insertIconIntoEditor(context, rawIcon) {
   const icon = normalizeIcon(rawIcon);
   const editor = vscode.window.activeTextEditor;
@@ -293,6 +370,7 @@ async function insertIconIntoEditor(context, rawIcon) {
 
   const applied = await vscode.workspace.applyEdit(edit);
   if (applied) {
+    void ensurePackageInstalled(context, document);
     await recordRecent(context, icon);
     await vscode.window.showTextDocument(document, { preview: false, preserveFocus: false });
   }
@@ -618,6 +696,8 @@ function activate(context) {
       await vscode.commands.executeCommand('workbench.view.extension.niconhub');
     }),
     vscode.commands.registerCommand('niconhub.recordUse', async (icon) => {
+      const editor = vscode.window.activeTextEditor;
+      if (editor) void ensurePackageInstalled(context, editor.document);
       await recordRecent(context, icon);
       sidebar.postState();
     }),

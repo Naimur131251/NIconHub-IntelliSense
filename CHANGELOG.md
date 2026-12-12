@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Auto-install: the first time you insert an icon into a project that
+  does not have the `niconhub` package yet, the extension offers to
+  install it for you (npm/pnpm/yarn/bun detected from the lock file).
+  Control it with the `niconhub.autoInstall` setting (`ask`, `always`,
+  or `never`).
+
 ## 0.1.1
 
 - Sidebar header now uses the official NIconHub logo.

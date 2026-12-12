@@ -70,6 +70,16 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "niconhub.autoInstall": {
+          "default": "ask",
+          "description": "Install the niconhub package automatically the first time you insert an icon into a project that does not have it yet. 'ask' shows a prompt, 'always' installs without asking, 'never' disables this.",
+          "enum": [
+            "ask",
+            "always",
+            "never"
+          ],
+          "type": "string"
         }
       },
       "title": "NIconHub"
@@ -94,7 +104,7 @@
       ]
     }
   },
-  "description": "Search ~592,000 icons inside VS Code with live IntelliSense suggestions, previews, auto-import, favorites, and a visual icon browser.",
+  "description": "Search and insert ~592,000 icons in VS Code with live IntelliSense, previews, and auto-import.",
   "displayName": "NIconHub IntelliSense",
   "engines": {
     "vscode": "^1.85.0"
@@ -126,5 +136,5 @@
     "package": "npx --yes @vscode/vsce package --allow-missing-repository",
     "test": "node --test"
   },
-  "version": "0.1.1"
+  "version": "0.2.0"
 }
