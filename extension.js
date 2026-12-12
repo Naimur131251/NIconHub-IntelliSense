@@ -412,7 +412,8 @@ class IconSidebarProvider {
   * { box-sizing: border-box; }
   body { margin: 0; padding: 14px; color: var(--vscode-foreground); background: var(--vscode-sideBar-background); font-family: var(--vscode-font-family); }
   .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-  .logo { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: white; font-weight: 900; font-size: 20px; background: linear-gradient(135deg, #8b5cf6, #d946ef 55%, #22d3ee); }
+  .logo { width: 34px; height: 34px; flex: none; }
+  .logo svg { width: 100%; height: 100%; display: block; }
   h1 { font-size: 16px; margin: 0; }
   .tagline { color: var(--vscode-descriptionForeground); font-size: 11px; margin-top: 1px; }
   .hint { color: var(--vscode-descriptionForeground); font-size: 11px; line-height: 1.45; margin: 12px 0; }
@@ -442,7 +443,7 @@ class IconSidebarProvider {
 </head>
 <body>
   <div class="brand">
-    <div class="logo">N</div>
+    <div class="logo"><svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nhg" x1="36" y1="36" x2="220" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A855F7"/><stop offset="50%" stop-color="#6366F1"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs><g fill="url(#nhg)"><rect x="34" y="34" width="80" height="80" rx="22"/><rect x="142" y="34" width="80" height="80" rx="22"/><rect x="34" y="142" width="80" height="80" rx="22"/><rect x="142" y="142" width="80" height="80" rx="22"/><rect x="64" y="102" width="20" height="52"/><rect x="172" y="102" width="20" height="52"/><path d="M98 98 L158 158" stroke="url(#nhg)" stroke-width="20" stroke-linecap="round" fill="none"/></g></svg></div>
     <div><h1>NIconHub</h1><div class="tagline">Every icon. One hub.</div></div>
   </div>
   <div class="hint">Type <code>&lt;NIcon name="ho</code> or <code>nicon:heart</code> in JSX for suggestions, or pick an icon below.</div>

@@ -126,5 +126,5 @@
     "package": "npx --yes @vscode/vsce package --allow-missing-repository",
     "test": "node --test"
   },
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
