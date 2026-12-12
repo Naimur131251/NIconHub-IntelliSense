@@ -1,0 +1,130 @@
+{
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "author": {
+    "name": "MD Naimur Rahman"
+  },
+  "bugs": {
+    "url": "https://niconhub.vercel.app"
+  },
+  "categories": [
+    "Snippets",
+    "Programming Languages",
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "niconhub.open",
+        "title": "NIconHub: Open Icon Browser"
+      },
+      {
+        "command": "niconhub.clearRecent",
+        "title": "NIconHub: Clear Recent Icons"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "niconhub.baseUrl": {
+          "default": "https://niconhub.vercel.app",
+          "description": "NIconHub website/API base URL. Change this only for a self-hosted deployment.",
+          "type": "string"
+        },
+        "niconhub.defaultClassName": {
+          "default": "",
+          "description": "Optional default className prop used when inserting an NIcon component.",
+          "type": "string"
+        },
+        "niconhub.defaultColor": {
+          "default": "",
+          "description": "Optional default color prop, for example #8b5cf6. Leave empty to use currentColor.",
+          "type": "string"
+        },
+        "niconhub.defaultSize": {
+          "default": 24,
+          "description": "Default size used when inserting an NIcon component.",
+          "minimum": 1,
+          "type": "number"
+        },
+        "niconhub.maxResults": {
+          "default": 30,
+          "description": "Maximum number of icon suggestions to show.",
+          "maximum": 50,
+          "minimum": 10,
+          "type": "number"
+        },
+        "niconhub.preferredLibraries": {
+          "default": [
+            "lucide",
+            "tabler",
+            "mdi",
+            "heroicons",
+            "ph"
+          ],
+          "description": "Icon libraries to rank first in suggestions, using their prefix such as lucide, tabler, or mdi.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "NIconHub"
+    },
+    "views": {
+      "niconhub": [
+        {
+          "icon": "media/activity.svg",
+          "id": "niconhub.icons",
+          "name": "Icons",
+          "type": "webview"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "icon": "media/activity.svg",
+          "id": "niconhub",
+          "title": "NIconHub"
+        }
+      ]
+    }
+  },
+  "description": "Search ~592,000 icons inside VS Code with live IntelliSense suggestions, previews, auto-import, favorites, and a visual icon browser.",
+  "displayName": "NIconHub IntelliSense",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "galleryBanner": {
+    "color": "#17102b",
+    "theme": "dark"
+  },
+  "homepage": "https://niconhub.vercel.app",
+  "icon": "media/icon.png",
+  "keywords": [
+    "icons",
+    "icon search",
+    "intellisense",
+    "autocomplete",
+    "svg",
+    "react",
+    "nextjs",
+    "lucide",
+    "tabler",
+    "material design icons",
+    "niconhub"
+  ],
+  "license": "MIT",
+  "main": "./extension.js",
+  "name": "niconhub-intellisense",
+  "publisher": "naimur-rahman",
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository",
+    "test": "node --test"
+  },
+  "version": "0.1.0"
+}
