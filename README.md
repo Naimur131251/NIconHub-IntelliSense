@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="media/banner.png" width="100%" alt="NIconHub — Every icon. One hub. 592,000+ icons · 289 libraries" />
+<img src="media/banner.png" width="640" alt="NIconHub — Every icon. One hub. 592,000+ icons · 289 libraries" />
 
 # NIconHub IntelliSense
 
