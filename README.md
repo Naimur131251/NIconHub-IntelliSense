@@ -8,8 +8,8 @@
 
 Search ~592,000 icons from 289+ libraries without leaving your editor. Type an icon name, get live suggestions with previews, and insert production-ready code in one keystroke.
 
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/naimur-rahman.niconhub-intellisense?style=for-the-badge&color=8b5cf6&label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=naimur-rahman.niconhub-intellisense)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/naimur-rahman.niconhub-intellisense?style=for-the-badge&color=38bdf8)](https://marketplace.visualstudio.com/items?itemName=naimur-rahman.niconhub-intellisense)
+[![VS Code Marketplace](https://badgen.net/vs-marketplace/v/naimur-rahman.niconhub-intellisense?label=Marketplace&color=8b5cf6)](https://marketplace.visualstudio.com/items?itemName=naimur-rahman.niconhub-intellisense)
+[![Installs](https://badgen.net/vs-marketplace/i/naimur-rahman.niconhub-intellisense?label=installs&color=38bdf8)](https://marketplace.visualstudio.com/items?itemName=naimur-rahman.niconhub-intellisense)
 [![npm](https://img.shields.io/npm/v/niconhub?style=for-the-badge&color=22c55e&label=npm%20niconhub)](https://www.npmjs.com/package/niconhub)
 [![Live Website](https://img.shields.io/badge/Live-niconhub.vercel.app-6366f1?style=for-the-badge)](https://niconhub.vercel.app)
 
