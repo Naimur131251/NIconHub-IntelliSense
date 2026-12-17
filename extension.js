@@ -6,7 +6,6 @@ const fs = require('fs');
 const path = require('path');
 const {
   POPULAR_ICONS,
-  SUPPORTED_LANGUAGES,
   normalizeIcon,
   mergeUniqueIcons,
   iconNameMatchesQuery,
@@ -73,7 +72,7 @@ function httpsJson(url) {
       {
         headers: {
           accept: 'application/json',
-          'user-agent': 'NIconHub-VSCode/0.3.0',
+          'user-agent': 'NIconHub-VSCode/0.3.1',
         },
       },
       (response) => {
@@ -1058,7 +1057,11 @@ class IconSidebarProvider {
 
 function activate(context) {
   const sidebar = new IconSidebarProvider(context);
-  const selector = SUPPORTED_LANGUAGES.map((language) => ({ language }));
+  // Match every file, not only registered language IDs. Framework files such
+  // as .vue/.svelte/.astro are plaintext in VS Code until their language
+  // extension is installed; the provider itself only responds to NIconHub
+  // contexts (nicon:, <NIcon name=..., or an /api/svg?icon=... URL).
+  const selector = [{ scheme: 'file' }, { scheme: 'untitled' }];
   const triggerCharacters = [
     '"',
     "'",

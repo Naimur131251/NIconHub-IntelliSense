@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- Fixed `nicon:` suggestions in framework files such as `.vue`, `.svelte`,
+  and `.astro` when the framework language extension is not installed and
+  VS Code treats the file as plain text. The shortcut now works in any file,
+  while still inserting the right React or universal snippet.
+
 ## 0.3.0
 
 - Universal technology support: the `nicon:` shortcut and sidebar
