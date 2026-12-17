@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0
+
+- Universal technology support: the `nicon:` shortcut and sidebar
+  Insert/Copy now work in Vue/Nuxt, Svelte/SvelteKit, Angular, Astro,
+  HTML, PHP/Laravel Blade, Django, Rails ERB, and other template files.
+- React and Next.js files still receive the `<NIcon />` component with
+  auto-import and package auto-install. Other web files receive a
+  ready-to-use universal `<img>` SVG with the configured size, color,
+  and class name; no package installation is required there.
+- Icon suggestions also work while editing an existing NIconHub
+  `/api/svg?icon=...` URL.
+- Sidebar infinite scroll: search and library browsing now load
+  60 icons at a time as you scroll, continuing until every matching
+  icon has been shown instead of stopping at the first 60.
+
 ## 0.2.0
 
 - Auto-install: the first time you insert an icon into a project that

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Naimur131251/NIconHub-IntelliSense/main/media/icon.png" width="96" height="96" alt="NIconHub Logo" />
+<img src="media/banner.png" width="100%" alt="NIconHub — Every icon. One hub. 592,000+ icons · 289 libraries" />
 
 # NIconHub IntelliSense
 
@@ -22,10 +22,13 @@ Search ~592,000 icons from 289+ libraries without leaving your editor. Type an i
 ## ✨ Features
 
 - **🔍 Live IntelliSense** — suggestions appear as you type inside `<NIcon name="..." />`
-- **⚡ Shortcut mode** — type `nicon:heart` anywhere in JSX and pick from suggestions
+- **⚡ Shortcut mode** — type `nicon:heart` and pick from suggestions
+- **🌍 Universal support** — React/Next.js, Vue/Nuxt, Svelte/SvelteKit, Angular, Astro, HTML, Laravel Blade, Django, Rails, and other templates
+- **🧩 Right code for the file** — React files get `<NIcon />`; other web files get a ready-to-use `<img>` SVG
 - **🖼️ Rich previews** — the selected suggestion shows the icon, library, author, and license
-- **📦 Auto-import** — `import { NIcon } from "niconhub";` is added for you when missing
+- **📦 Auto-import** — in React, `import { NIcon } from "niconhub";` is added for you when missing
 - **🧭 Visual sidebar browser** — search, filter by library, and insert or copy with one click
+- **♾️ Infinite scroll** — sidebar results load 60 at a time, so every matching icon is reachable without slowing VS Code down
 - **⭐ Recent & favorites** — your most-used icons stay one click away
 - **🎨 Your defaults** — preferred libraries, size, color, and class name, all configurable
 - **🌍 289+ libraries** — Lucide, Material Design, Tabler, Heroicons, Phosphor, Font Awesome, Remix Icon, Carbon, and more
@@ -33,6 +36,8 @@ Search ~592,000 icons from 289+ libraries without leaving your editor. Type an i
 ---
 
 ## 🚀 Quick Start
+
+### React / Next.js
 
 **1. Install the runtime package** in your React or Next.js project:
 
@@ -52,7 +57,7 @@ export default function Page() {
 
 Suggestions like `lucide:home`, `mdi:home`, and `tabler:home` appear instantly. Select one and press **Enter** — done.
 
-**3. Or use the shortcut** anywhere in JSX:
+**3. Or use the shortcut** in JSX:
 
 ```tsx
 nicon:heart
@@ -68,6 +73,22 @@ The import is added automatically when it is missing.
 
 > **Next.js App Router:** use `NIcon` from a client component by adding `"use client";` at the top of that file.
 
+### Vue, Svelte, Angular, Astro, HTML & templates
+
+No package is required. Type the shortcut in a `.vue`, `.svelte`, `.astro`, `.html`, Blade, Django, ERB, or similar template file:
+
+```html
+nicon:heart
+```
+
+Choosing a suggestion replaces it with a universal SVG image:
+
+```html
+<img src="https://niconhub.vercel.app/api/svg?icon=lucide%3Aheart" width="24" height="24" alt="" />
+```
+
+The sidebar **Insert** and **Copy** actions also detect the active file and produce the correct format automatically.
+
 ---
 
 ## 🧭 Sidebar Icon Browser
@@ -75,6 +96,7 @@ The import is added automatically when it is missing.
 Click the **NIconHub** icon in the Activity Bar to:
 
 - Search icons visually with library filters
+- Scroll to keep loading matching icons, 60 at a time
 - ⭐ Favorite the icons you use most
 - **Insert** an icon at your cursor, or **Copy** its code
 - Jump back to your **Recent** icons
@@ -91,6 +113,7 @@ Click the **NIconHub** icon in the Activity Bar to:
 | `niconhub.defaultClassName` | Optional class name for inserted icons |
 | `niconhub.maxResults` | Maximum number of suggestions |
 | `niconhub.baseUrl` | Self-hosted NIconHub URL |
+| `niconhub.autoInstall` | React package auto-install: `ask`, `always`, or `never` |
 
 ---
 

@@ -3,7 +3,23 @@
     "onLanguage:javascript",
     "onLanguage:javascriptreact",
     "onLanguage:typescript",
-    "onLanguage:typescriptreact"
+    "onLanguage:typescriptreact",
+    "onLanguage:html",
+    "onLanguage:vue",
+    "onLanguage:vue-html",
+    "onLanguage:svelte",
+    "onLanguage:astro",
+    "onLanguage:angular-html",
+    "onLanguage:php",
+    "onLanguage:blade",
+    "onLanguage:erb",
+    "onLanguage:django-html",
+    "onLanguage:jinja",
+    "onLanguage:jinja-html",
+    "onLanguage:handlebars",
+    "onLanguage:twig",
+    "onLanguage:liquid",
+    "onLanguage:ejs"
   ],
   "author": {
     "name": "MD Naimur Rahman"
@@ -29,6 +45,16 @@
     ],
     "configuration": {
       "properties": {
+        "niconhub.autoInstall": {
+          "default": "ask",
+          "description": "React only: install the niconhub package automatically the first time you insert an icon into a project that does not have it yet. 'ask' shows a prompt, 'always' installs without asking, 'never' disables this.",
+          "enum": [
+            "ask",
+            "always",
+            "never"
+          ],
+          "type": "string"
+        },
         "niconhub.baseUrl": {
           "default": "https://niconhub.vercel.app",
           "description": "NIconHub website/API base URL. Change this only for a self-hosted deployment.",
@@ -36,17 +62,17 @@
         },
         "niconhub.defaultClassName": {
           "default": "",
-          "description": "Optional default className prop used when inserting an NIcon component.",
+          "description": "Optional default class/className used when inserting an icon.",
           "type": "string"
         },
         "niconhub.defaultColor": {
           "default": "",
-          "description": "Optional default color prop, for example #8b5cf6. Leave empty to use currentColor.",
+          "description": "Optional default icon color, for example #8b5cf6. Leave empty to use the icon default/currentColor where supported.",
           "type": "string"
         },
         "niconhub.defaultSize": {
           "default": 24,
-          "description": "Default size used when inserting an NIcon component.",
+          "description": "Default size used when inserting an icon.",
           "minimum": 1,
           "type": "number"
         },
@@ -70,16 +96,6 @@
             "type": "string"
           },
           "type": "array"
-        },
-        "niconhub.autoInstall": {
-          "default": "ask",
-          "description": "Install the niconhub package automatically the first time you insert an icon into a project that does not have it yet. 'ask' shows a prompt, 'always' installs without asking, 'never' disables this.",
-          "enum": [
-            "ask",
-            "always",
-            "never"
-          ],
-          "type": "string"
         }
       },
       "title": "NIconHub"
@@ -104,7 +120,7 @@
       ]
     }
   },
-  "description": "Search and insert ~592,000 icons in VS Code with live IntelliSense, previews, and auto-import.",
+  "description": "Search and insert ~592,000 icons in React, Vue, Svelte, Angular, Astro, HTML, and templates with live IntelliSense.",
   "displayName": "NIconHub IntelliSense",
   "engines": {
     "vscode": "^1.85.0"
@@ -126,15 +142,27 @@
     "lucide",
     "tabler",
     "material design icons",
-    "niconhub"
+    "niconhub",
+    "html",
+    "vue",
+    "nuxt",
+    "svelte",
+    "angular",
+    "astro",
+    "laravel",
+    "django"
   ],
   "license": "MIT",
   "main": "./extension.js",
   "name": "niconhub-intellisense",
   "publisher": "naimur-rahman",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Naimur131251/NIconHub-IntelliSense.git"
+  },
   "scripts": {
-    "package": "npx --yes @vscode/vsce package --allow-missing-repository",
+    "package": "npx --yes @vscode/vsce package",
     "test": "node --test"
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
 }
